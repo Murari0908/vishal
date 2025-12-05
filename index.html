@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vishal - Cinematographer | Portfolio</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #0a0a0a;
+      }
+
+      /* Navigation */
+      nav {
+        background: rgba(0, 0, 0, 0.95);
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      nav .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #fff;
+        letter-spacing: 2px;
+      }
+
+      nav .logo span {
+        color: #e50914;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+      }
+
+      nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      nav ul li a:hover {
+        color: #e50914;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600")
+            center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+      }
+
+      .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero-content h1 span {
+        color: #e50914;
+      }
+
+      .hero-content p {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+        animation: fadeInUp 1s ease 0.3s backwards;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        background: #e50914;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        animation: fadeInUp 1s ease 0.6s backwards;
+      }
+
+      .btn:hover {
+        background: #fff;
+        color: #e50914;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+      }
+
+      /* About Section */
+      .about {
+        padding: 5rem 2rem;
+        background: #1a1a1a;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: #fff;
+        position: relative;
+        padding-bottom: 1rem;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: #e50914;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-image img {
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .about-text {
+        color: #ddd;
+      }
+
+      .about-text h3 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: #fff;
+      }
+
+      .about-text p {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      /* Portfolio Section */
+      .portfolio {
+        padding: 5rem 2rem;
+        background: #0a0a0a;
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .portfolio-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s;
+      }
+
+      .portfolio-item:hover {
+        transform: translateY(-10px);
+      }
+
+      .portfolio-item img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s;
+      }
+
+      .portfolio-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .portfolio-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        padding: 2rem;
+        transform: translateY(100%);
+        transition: transform 0.3s;
+      }
+
+      .portfolio-item:hover .portfolio-overlay {
+        transform: translateY(0);
+      }
+
+      .portfolio-overlay h3 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .portfolio-overlay p {
+        color: #ddd;
+      }
+
+      /* Services Section */
+      .services {
+        padding: 5rem 2rem;
+        background: #1a1a1a;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .service-card {
+        background: #0a0a0a;
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .service-card:hover {
+        border-color: #e50914;
+        transform: translateY(-10px);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        color: #e50914;
+        margin-bottom: 1rem;
+      }
+
+      .service-card h3 {
+        color: #fff;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .service-card p {
+        color: #ddd;
+        line-height: 1.8;
+      }
+
+      /* Showreel Section */
+      .showreel {
+        padding: 5rem 2rem;
+        background: #0a0a0a;
+      }
+
+      .video-container {
+        max-width: 900px;
+        margin: 3rem auto;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .video-container iframe {
+        width: 100%;
+        height: 500px;
+      }
+
+      /* Contact Section */
+      .contact {
+        padding: 5rem 2rem;
+        background: #1a1a1a;
+      }
+
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        max-width: 1000px;
+        margin: 3rem auto;
+      }
+
+      .contact-info {
+        color: #ddd;
+      }
+
+      .contact-info h3 {
+        color: #fff;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-item i {
+        font-size: 1.5rem;
+        color: #e50914;
+        margin-right: 1rem;
+      }
+
+      .contact-form {
+        background: #0a0a0a;
+        padding: 2rem;
+        border-radius: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        color: #fff;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 5px;
+        color: #fff;
+        font-family: inherit;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #e50914;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      /* Footer */
+      footer {
+        background: #000;
+        color: #fff;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .social-links {
+        margin-bottom: 1rem;
+      }
+
+      .social-links a {
+        color: #fff;
+        font-size: 1.5rem;
+        margin: 0 1rem;
+        transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #e50914;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-content p {
+          font-size: 1.2rem;
+        }
+
+        .about-content,
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .video-container iframe {
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="container">
+        <div class="logo">VISHAL<span>.</span></div>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#showreel">Showreel</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>VISHAL<span>.</span></h1>
+        <p>Cinematographer | Visual Storyteller</p>
+        <a href="#portfolio" class="btn">View My Work</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600"
+              alt="Vishal Cinematographer"
+            />
+          </div>
+          <div class="about-text">
+            <h3>Bringing Stories to Life Through Cinema</h3>
+            <p>
+              With over 10 years of experience in cinematography, I specialize
+              in creating compelling visual narratives that captivate audiences.
+              My passion lies in transforming ideas into breathtaking visual
+              experiences.
+            </p>
+            <p>
+              I've worked on numerous projects ranging from commercial
+              advertisements to feature films, music videos, and documentaries.
+              My approach combines technical expertise with artistic vision to
+              deliver exceptional results.
+            </p>
+            <p>
+              Every frame tells a story, and I'm here to help you tell yours in
+              the most visually stunning way possible.
+            </p>
+            <a href="#contact" class="btn">Get In Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+      <div class="container">
+        <h2 class="section-title">Portfolio</h2>
+        <div class="portfolio-grid">
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600"
+              alt="Film Project 1"
+            />
+            <div class="portfolio-overlay">
+              <h3>Urban Dreams</h3>
+              <p>Feature Film - 2023</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=600"
+              alt="Film Project 2"
+            />
+            <div class="portfolio-overlay">
+              <h3>Mountain Echoes</h3>
+              <p>Documentary - 2023</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1533928298208-27ff66555d8d?w=600"
+              alt="Film Project 3"
+            />
+            <div class="portfolio-overlay">
+              <h3>Night Lights</h3>
+              <p>Music Video - 2022</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600"
+              alt="Film Project 4"
+            />
+            <div class="portfolio-overlay">
+              <h3>Coastal Stories</h3>
+              <p>Commercial - 2022</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1501621667575-af81f1f0bacc?w=600"
+              alt="Film Project 5"
+            />
+            <div class="portfolio-overlay">
+              <h3>Desert Wanderers</h3>
+              <p>Short Film - 2023</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <img
+              src="https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=600"
+              alt="Film Project 6"
+            />
+            <div class="portfolio-overlay">
+              <h3>Corporate Vision</h3>
+              <p>Corporate Video - 2023</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">🎬</div>
+            <h3>Feature Films</h3>
+            <p>
+              Professional cinematography for feature-length films with
+              comprehensive pre-production planning and execution.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📹</div>
+            <h3>Commercials</h3>
+            <p>
+              High-quality commercial production that captures your brand's
+              essence and engages your target audience.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🎵</div>
+            <h3>Music Videos</h3>
+            <p>
+              Creative and visually stunning music videos that bring your music
+              to life with compelling storytelling.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📽️</div>
+            <h3>Documentaries</h3>
+            <p>
+              Authentic documentary cinematography that captures real stories
+              with sensitivity and artistic vision.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">💼</div>
+            <h3>Corporate Videos</h3>
+            <p>
+              Professional corporate video production for training, marketing,
+              and internal communications.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🎭</div>
+            <h3>Short Films</h3>
+            <p>
+              Artistic cinematography for short films and independent projects
+              with attention to every detail.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showreel Section -->
+    <section id="showreel" class="showreel">
+      <div class="container">
+        <h2 class="section-title">Showreel</h2>
+        <div class="video-container">
+          <iframe
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-content">
+          <div class="contact-info">
+            <h3>Let's Create Something Amazing</h3>
+            <p>
+              Whether you have a project in mind or just want to connect, I'd
+              love to hear from you.
+            </p>
+            <div class="contact-item">
+              <i>📧</i>
+              <div>
+                <strong>Email:</strong><br />
+                vishalkumar@gmail.com
+              </div>
+            </div>
+            <div class="contact-item">
+              <i>📱</i>
+              <div>
+                <strong>Phone:</strong><br />
+                +91 9507591041
+              </div>
+            </div>
+            <div class="contact-item">
+              <i>📍</i>
+              <div>
+                <strong>Location:</strong><br />
+                Los Angeles, California
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form>
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required />
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" required></textarea>
+              </div>
+              <button type="submit" class="btn">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="social-links">
+        <a href="#" title="Instagram">📷</a>
+        <a href="#" title="Twitter">🐦</a>
+        <a href="#" title="LinkedIn">💼</a>
+        <a href="#" title="Vimeo">🎬</a>
+      </div>
+      <p>&copy; 2024 VISHAL - Cinematographer. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Form submission
+      document.querySelector("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("Thank you for your message! I will get back to you soon.");
+        this.reset();
+      });
+
+      // Add scroll effect to navigation
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector("nav");
+        if (window.scrollY > 100) {
+          nav.style.background = "rgba(0, 0, 0, 1)";
+        } else {
+          nav.style.background = "rgba(0, 0, 0, 0.95)";
+        }
+      });
+    </script>
+  </body>
+</html>
